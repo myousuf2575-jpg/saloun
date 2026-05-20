@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Atelier AI | The Elite Salon Appointment Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#e2e2e2",
+                      "surface-tint": "#5f5e5e",
+                      "inverse-on-surface": "#f0f1f1",
+                      "secondary-fixed-dim": "#e9c349",
+                      "secondary-fixed": "#ffe088",
+                      "on-tertiary-fixed-variant": "#4c4634",
+                      "on-surface": "#1a1c1c",
+                      "primary": "#000000",
+                      "on-primary-fixed": "#1c1b1b",
+                      "surface-dim": "#dadada",
+                      "on-tertiary-fixed": "#201b0c",
+                      "tertiary-fixed": "#ece2c9",
+                      "on-secondary-container": "#745c00",
+                      "primary-container": "#1c1b1b",
+                      "tertiary-fixed-dim": "#cfc6ae",
+                      "primary-fixed": "#e5e2e1",
+                      "background": "#f9f9f9",
+                      "secondary-container": "#fed65b",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-fixed-variant": "#474746",
+                      "on-error-container": "#93000a",
+                      "on-secondary": "#ffffff",
+                      "surface-container-low": "#f3f3f3",
+                      "outline": "#747878",
+                      "on-error": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed": "#241a00",
+                      "on-secondary-fixed-variant": "#574500",
+                      "surface-bright": "#f9f9f9",
+                      "tertiary-container": "#201b0c",
+                      "tertiary": "#000000",
+                      "on-primary-container": "#858383",
+                      "surface": "#f9f9f9",
+                      "on-background": "#1a1c1c",
+                      "on-primary": "#ffffff",
+                      "surface-variant": "#e2e2e2",
+                      "on-surface-variant": "#444748",
+                      "secondary": "#735c00",
+                      "surface-container": "#eeeeee",
+                      "inverse-surface": "#2f3131",
+                      "inverse-primary": "#c8c6c5",
+                      "error": "#ba1a1a",
+                      "surface-container-high": "#e8e8e8",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "outline-variant": "#c4c7c7",
+                      "on-tertiary": "#ffffff",
+                      "on-tertiary-container": "#8b836e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-sm": "16px",
+                      "margin-lg": "64px",
+                      "container-padding": "40px",
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "margin-md": "32px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Noto Serif"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "label-md": ["Hanken Grotesk"],
+                      "headline-md": ["Noto Serif"],
+                      "label-sm": ["Hanken Grotesk"],
+                      "headline-lg-mobile": ["Noto Serif"],
+                      "display-lg": ["Noto Serif"],
+                      "body-md": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "label-md": ["14px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                      "label-sm": ["12px", {"lineHeight": "1", "fontWeight": "500"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(26, 26, 26, 0.05);
+            box-shadow: 0 4px 20px rgba(26, 26, 26, 0.05);
+        }
+        .champagne-gradient {
+            background: linear-gradient(135deg, #F7E7CE 0%, #D4AF37 100%);
+            color: #1a1c1c;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f9f9f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #e2e2e2;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-secondary-fixed">
+<!-- TopNavBar -->
+<nav class="flex justify-between items-center h-20 px-container-padding sticky top-0 z-40 bg-surface/80 backdrop-blur-xl border-b border-on-surface/5 shadow-sm">
+<div class="flex items-center gap-2">
+<span class="font-headline-md text-headline-md font-medium text-primary">Atelier AI</span>
+</div>
+<div class="hidden md:flex items-center gap-margin-md">
+<a class="font-label-sm text-label-sm text-primary border-b-2 border-secondary transition-all" href="#">Product</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Features</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Testimonials</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined mr-1">notifications</span>
+</button>
+<button class="champagne-gradient font-label-md text-label-md px-6 py-3 rounded-full hover:opacity-90 transition-all active:scale-95 shadow-sm">
+                Book Now
+            </button>
+</div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A luxury salon interior featuring marble floors, sleek obsidian styling stations, and warm ambient lighting. The atmosphere is sophisticated and ultra-modern, with high ceilings and minimalist furniture. Soft, diffused natural light enters through large windows, creating a serene, high-end environment that embodies digital hospitality and premium service." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBCgVhLX_gUaYBjndYLv8T_BRgLcxbdeG9qu8Av0ccykspRwU6-nwBOOK4PVrgWJHdKrZ8EiUwboXsxvl_nSsTcIAXyPy4sFflcqvwPLjgWAUUCdwTJtZIZ433ePDqV-8VUq2AO5RTuxGoWV1Ez0cNhpz63RZMgpnAHFVUgptKUAVmex5yzQPs7yrCyFAaANqSvGM48oAnPuBBghmcY2gOImeTewBx2voOikVVANjVhwOsmP_SIvLa1w8gxrCIn6Ncx-_gNfa2YGbE"/>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/40 to-transparent"></div>
+</div>
+<div class="relative z-10 w-full max-w-7xl mx-auto px-container-padding grid lg:grid-cols-2 gap-margin-lg items-center">
+<div class="space-y-margin-md">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-[0.2em]">Automated Excellence</span>
+<h1 class="font-display-lg text-display-lg text-primary max-w-lg">
+                        Your Salon, <br/> <span class="italic font-normal">On Autopilot.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                        The world’s first AI manager designed for luxury boutiques. Engage clients 24/7 with human-like precision across every digital touchpoint.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<button class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-full transition-all hover:opacity-90 active:scale-95">
+                            Start Your Free Trial
+                        </button>
+<button class="border border-primary text-primary font-label-md text-label-md px-8 py-4 rounded-full transition-all hover:bg-primary hover:text-on-primary active:scale-95">
+                            Watch the Film
+                        </button>
+</div>
+<div class="pt-8 flex items-center gap-4 text-on-surface-variant/60">
+<span class="font-label-sm text-label-sm">USED BY 500+ LUXURY SALONS GLOBALLY</span>
+</div>
+</div>
+<!-- AI Chat Overlay Component -->
+<div class="hidden lg:block relative">
+<div class="glass-card p-6 rounded-xl max-w-sm ml-auto relative overflow-hidden">
+<div class="flex items-center gap-3 mb-6 pb-4 border-b border-on-surface/5">
+<div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-primary">Atelier Concierge</p>
+<p class="text-[10px] text-secondary font-bold uppercase tracking-wider">Online &amp; Active</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-low p-3 rounded-lg rounded-tl-none mr-8">
+<p class="text-sm">Hi Sarah! I see you usually visit for a Balayage every 3 months. Would you like to see our availability for next Tuesday?</p>
+</div>
+<div class="bg-primary text-on-primary p-3 rounded-lg rounded-tr-none ml-8">
+<p class="text-sm">Yes please, around 2 PM if possible.</p>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg rounded-tl-none mr-8 animate-pulse">
+<p class="text-sm italic">Typing...</p>
+</div>
+</div>
+<div class="mt-6 flex gap-2">
+<div class="h-8 flex-1 bg-surface-container-highest rounded-full px-3 flex items-center">
+<span class="text-[10px] text-on-surface-variant">Confirmed: Tuesday, 2:00 PM with Marc</span>
+</div>
+<button class="h-8 w-8 champagne-gradient rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">done_all</span>
+</button>
+</div>
+</div>
+<!-- Decorative Element -->
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-secondary-fixed/20 blur-[80px] rounded-full"></div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-margin-lg bg-surface-bright">
+<div class="max-w-7xl mx-auto px-container-padding">
+<div class="text-center mb-margin-lg">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Precision Engineering for Beauty</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Designed to integrate seamlessly into your workflow while providing an unparalleled luxury experience for your clients.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-gutter">
+<!-- Feature 1: Omni-channel -->
+<div class="glass-card p-margin-md rounded-xl md:col-span-2 flex flex-col md:flex-row gap-margin-md group cursor-default hover:border-secondary/20 transition-all">
+<div class="flex-1 space-y-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">hub</span>
+</div>
+<h3 class="font-headline-md text-headline-md">Omni-channel Mastery</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage bookings across WhatsApp, Instagram, and Facebook Messenger in one unified stream. Never lose a lead to a DM again.</p>
+<ul class="space-y-2 pt-4">
+<li class="flex items-center gap-2 text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Instant IG Story Replies
+                                </li>
+<li class="flex items-center gap-2 text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Automated WhatsApp Follow-ups
+                                </li>
+</ul>
+</div>
+<div class="flex-1 bg-surface-container/50 rounded-lg overflow-hidden relative min-h-[200px]">
+<img class="absolute inset-0 w-full h-full object-cover mix-blend-overlay" data-alt="A minimalist smartphone interface showing a sleek, unified dashboard of social media messages. The design features a professional color palette of obsidian and marble white, with soft glows indicating new notifications from Instagram and WhatsApp. The aesthetic is clean, sophisticated, and reflects high-tech luxury management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2-V6oFv5mCI1AqLl6qxIzFqoVaq_W3ySqzZic7AcapNzZWH15ntzJV5jOV3qs9ELpHNWe3EFC0WAsL-UBxA9ArhoNLBAHObCH0QKT7TMc4FYSdRuAQ8HT7Lj-botDq229ehJyOFHSRkmkslgj2apjv9WsJ_j7DahSSKdaorvmco07RuGlWxATBBDo-TbZsjuZk6p4VcQSx9PQtGLTMrW5_xHx3BCcCpm1SzFKlBw5-aaLkzT-ZDiqvxzO-oTJpkIGmaaB7-AoxH4"/>
+</div>
+</div>
+<!-- Feature 2: Context AI -->
+<div class="glass-card p-margin-md rounded-xl flex flex-col space-y-4 group hover:border-secondary/20 transition-all">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<h3 class="font-headline-md text-headline-md">The Human Touch</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Our AI understands nuance, sentiment, and client history. It doesn't just book—it recommends based on previous preferences.</p>
+</div>
+<!-- Feature 3: No Lost Bookings -->
+<div class="glass-card p-margin-md rounded-xl flex flex-col space-y-4 group hover:border-secondary/20 transition-all">
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">event_busy</span>
+</div>
+<h3 class="font-headline-md text-headline-md">Zero Lost Bookings</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Capture 100% of midnight inquiries. While you sleep, Atelier AI fills your calendar for the next morning.</p>
+</div>
+<!-- Feature 4: Timeline / Calendar -->
+<div class="glass-card p-margin-md rounded-xl md:col-span-2 flex flex-col space-y-4 group hover:border-secondary/20 transition-all overflow-hidden">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-md text-headline-md">Advanced Scheduling Visualization</h3>
+<div class="w-12 h-12 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined">calendar_view_day</span>
+</div>
+</div>
+<div class="grid grid-cols-5 gap-2 h-40 pt-4">
+<div class="space-y-1">
+<div class="h-4 bg-surface-container-high rounded w-full"></div>
+<div class="h-24 bg-primary rounded w-full opacity-10"></div>
+</div>
+<div class="space-y-1">
+<div class="h-4 bg-surface-container-high rounded w-full"></div>
+<div class="h-20 bg-primary rounded w-full"></div>
+<div class="h-8 bg-secondary-container rounded w-full"></div>
+</div>
+<div class="space-y-1">
+<div class="h-4 bg-surface-container-high rounded w-full"></div>
+<div class="h-32 bg-primary rounded w-full opacity-20"></div>
+</div>
+<div class="space-y-1">
+<div class="h-4 bg-surface-container-high rounded w-full"></div>
+<div class="h-12 bg-primary rounded w-full"></div>
+</div>
+<div class="space-y-1">
+<div class="h-4 bg-surface-container-high rounded w-full"></div>
+<div class="h-28 bg-primary rounded w-full opacity-40"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Social Proof -->
+<section class="py-margin-md border-y border-on-surface/5 bg-background">
+<div class="max-w-7xl mx-auto px-container-padding flex flex-col md:flex-row items-center justify-between gap-margin-md">
+<div class="text-center md:text-left">
+<p class="font-label-sm text-label-sm text-secondary tracking-widest uppercase mb-2">Trusted by the best</p>
+<p class="font-headline-md text-headline-md text-primary">500+ Luxury Salons</p>
+</div>
+<div class="flex flex-wrap justify-center gap-margin-md opacity-30 grayscale contrast-125">
+<span class="font-headline-md italic">Lumière</span>
+<span class="font-headline-md italic">VOGUE</span>
+<span class="font-headline-md italic">Maison Style</span>
+<span class="font-headline-md italic">Ethereal</span>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-margin-lg">
+<div class="max-w-5xl mx-auto px-container-padding">
+<div class="bg-primary-container p-margin-lg rounded-3xl text-center relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary-container/10 blur-[100px] rounded-full group-hover:scale-150 transition-transform duration-700"></div>
+<div class="relative z-10 space-y-margin-md">
+<h2 class="font-headline-lg text-headline-lg text-on-primary">Elevate Your Guest Experience Today.</h2>
+<p class="font-body-lg text-body-lg text-on-primary-container max-w-xl mx-auto">Join the future of salon management. 14-day free trial. No credit card required. Five-minute setup.</p>
+<div class="pt-4">
+<button class="champagne-gradient font-label-md text-label-md px-12 py-5 rounded-full hover:scale-105 active:scale-95 transition-all shadow-xl">
+                                Start Your Free Trial
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-surface-container-lowest pt-margin-lg pb-margin-md border-t border-on-surface/5">
+<div class="max-w-7xl mx-auto px-container-padding">
+<div class="grid md:grid-cols-4 gap-margin-md mb-margin-lg">
+<div class="col-span-2">
+<span class="font-headline-md text-headline-md font-medium text-primary block mb-4">Atelier AI</span>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Redefining luxury digital hospitality for the modern beauty industry.</p>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-4 uppercase">Product</h4>
+<ul class="space-y-2 text-on-surface-variant font-body-md">
+<li><a class="hover:text-primary transition-colors" href="#">Features</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Integrations</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Enterprise</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-label-md text-label-md text-primary mb-4 uppercase">Company</h4>
+<ul class="space-y-2 text-on-surface-variant font-body-md">
+<li><a class="hover:text-primary transition-colors" href="#">About</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Legal</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Support</a></li>
+</ul>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center pt-margin-md border-t border-on-surface/5 gap-4">
+<p class="font-label-sm text-label-sm text-on-surface-variant/60">© 2024 Atelier AI. All rights reserved.</p>
+<div class="flex gap-margin-md">
+<span class="material-symbols-outlined text-on-surface-variant/60 hover:text-primary cursor-pointer transition-colors">share</span>
+<span class="material-symbols-outlined text-on-surface-variant/60 hover:text-primary cursor-pointer transition-colors">public</span>
+<span class="material-symbols-outlined text-on-surface-variant/60 hover:text-primary cursor-pointer transition-colors">mail</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Subtle micro-interactions
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                // Potential for haptic-style triggers or sound in real app
+            });
+        });
+
+        // Sticky Header scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white/95');
+                nav.classList.remove('bg-surface/80');
+            } else {
+                nav.classList.remove('bg-white/95');
+                nav.classList.add('bg-surface/80');
+            }
+        });
+    </script>
+</body></html>
+</body>
+</html>
